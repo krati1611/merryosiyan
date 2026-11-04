@@ -1,6 +1,31 @@
 (() => {
   'use strict';
 
+  // --- Site Preloader Controller ---
+  const sitePreloader = document.querySelector('#site-preloader');
+  let preloaderDismissed = false;
+  const preloaderStartTime = performance.now();
+  const MIN_PRELOADER_DURATION = 900; // Minimum viewing time for brand impression
+
+  function dismissPreloader() {
+    if (preloaderDismissed || !sitePreloader) return;
+    preloaderDismissed = true;
+    const elapsed = performance.now() - preloaderStartTime;
+    const remaining = Math.max(0, MIN_PRELOADER_DURATION - elapsed);
+
+    setTimeout(() => {
+      sitePreloader.classList.add('is-hidden');
+      sitePreloader.setAttribute('aria-hidden', 'true');
+      setTimeout(() => {
+        sitePreloader.style.display = 'none';
+      }, 800);
+    }, remaining);
+  }
+
+  // Safety fallback in case frame/load events are delayed
+  window.addEventListener('load', () => setTimeout(dismissPreloader, 400));
+  setTimeout(dismissPreloader, 2200);
+
   // --- Full-Screen Scroll-Driven Video Hero Engine ---
   const heroContainer = document.querySelector('#hero-experience');
   const canvas = document.querySelector('#hero-canvas');
@@ -181,8 +206,10 @@
       drawCoverImage(ctx, img, canvas.width, canvas.height);
       lastDrawnFrame = frameIdx;
       if (video) video.classList.remove('is-active');
+      dismissPreloader();
     } else if (video && video.readyState >= 2) {
       drawCoverImage(ctx, video, canvas.width, canvas.height);
+      dismissPreloader();
     }
   }
 
