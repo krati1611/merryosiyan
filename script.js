@@ -294,34 +294,153 @@
     if (target) target.focus({ preventScroll: true });
   }));
 
-  // Interactive seed category switcher on each product card
-  document.addEventListener('click', event => {
-    const button = event.target.closest('.category-label');
-    if (!button) return;
-    const card = button.closest('.product-card');
-    if (!card) return;
+  // Authentic packaging image catalog for all categories and varieties
+  const productCatalogImages = {
+    soybean: {
+      'merry-85': {
+        certified: 'assets/products/soybean-certified-merry85.jpg',
+        truthful: 'assets/products/soybean-certified-merry85.jpg',
+        research: 'assets/products/soybean-research-merry85.jpg'
+      },
+      'js-9305': {
+        certified: 'assets/products/soybean-certified-js9305.jpg',
+        truthful: 'assets/products/soybean-certified-js9305.jpg',
+        research: 'assets/products/soybean-research-js9305.jpg'
+      },
+      'js-335': {
+        certified: 'assets/products/soybean-certified-js335.jpg',
+        truthful: 'assets/products/soybean-certified-js335.jpg',
+        research: 'assets/products/soybean-research-merry85.jpg'
+      }
+    },
+    rajma: {
+      'lal': {
+        truthful: 'assets/products/rajma-truthful-lal.jpg',
+        certified: 'assets/products/rajma-certified-lal.jpg',
+        research: 'assets/products/rajma-certified-lal.jpg'
+      },
+      'chitra': {
+        truthful: 'assets/products/rajma-truthful-chitra.jpg',
+        certified: 'assets/products/rajma-certified-chitra.jpg',
+        research: 'assets/products/rajma-certified-chitra.jpg'
+      }
+    },
+    wheat: {
+      'sharbati': {
+        truthful: 'assets/products/wheat-truthful-sharbati.jpg',
+        certified: 'assets/products/wheat-truthful-sharbati.jpg',
+        research: 'assets/products/wheat-research-lokwan.jpg'
+      },
+      'lokwan': {
+        truthful: 'assets/products/wheat-truthful-lokwan.jpg',
+        certified: 'assets/products/wheat-truthful-lokwan.jpg',
+        research: 'assets/products/wheat-research-lokwan.jpg'
+      }
+    }
+  };
 
-    const category = button.dataset.seedCategory;
-    const switchButtons = card.querySelectorAll('.category-label');
-    const flagshipLabel = card.querySelector('.flagship-label span:last-child');
+  function updateCardDisplay(card) {
+    const crop = card.dataset.activeCrop;
+    const category = card.dataset.activeCategory || 'truthful';
+    let variety = card.dataset.activeVariety;
 
-    // Toggle active states on this card
-    switchButtons.forEach(btn => {
-      const isSelected = btn === button;
-      btn.setAttribute('aria-pressed', String(isSelected));
-      btn.classList.toggle('is-active', isSelected);
-    });
-
-    // Update card data attribute and flagship banner
-    card.dataset.activeCategory = category;
-    if (flagshipLabel) {
-      flagshipLabel.textContent = category === 'certified' ? 'CERTIFIED LOT' : 'TRUTHFUL LOT';
+    // Auto-adjust variety if selected category has dedicated research packs
+    if (crop === 'wheat' && category === 'research' && variety === 'sharbati') {
+      variety = 'lokwan';
+      card.dataset.activeVariety = 'lokwan';
+    } else if (crop === 'soybean' && category === 'research' && variety === 'js-335') {
+      variety = 'merry-85';
+      card.dataset.activeVariety = 'merry-85';
     }
 
-    // Pre-select category in enquiry form if available
-    const enquiryRadio = document.querySelector(`.enquiry-category input[value="${category === 'certified' ? 'Certified' : 'Truthful'}"]`);
+    // Sync variety chips active state
+    const chips = card.querySelectorAll('.variety-chip');
+    chips.forEach(chip => {
+      const isSel = chip.dataset.variety === variety;
+      chip.classList.toggle('is-active', isSel);
+      chip.setAttribute('aria-pressed', String(isSel));
+    });
+
+    const imgEl = card.querySelector('.product-image');
+    const flagshipLabel = card.querySelector('.flagship-label span:last-child');
+
+    // Update flagship text
+    if (flagshipLabel) {
+      if (category === 'certified') {
+        flagshipLabel.textContent = 'CERTIFIED LOT';
+      } else if (category === 'research') {
+        flagshipLabel.textContent = 'RESEARCH LOT';
+      } else {
+        flagshipLabel.textContent = 'TRUTHFUL LOT';
+      }
+    }
+
+    // Update image with smooth transition
+    const newSrc = productCatalogImages[crop]?.[variety]?.[category];
+    if (newSrc && imgEl) {
+      if (!imgEl.src.endsWith(newSrc)) {
+        imgEl.classList.add('is-fading');
+        const tempImg = new Image();
+        tempImg.src = newSrc;
+        tempImg.onload = () => {
+          imgEl.src = newSrc;
+          imgEl.classList.remove('is-fading');
+        };
+        setTimeout(() => {
+          imgEl.src = newSrc;
+          imgEl.classList.remove('is-fading');
+        }, 200);
+      }
+    }
+
+    // Sync enquiry form radio button
+    const categoryName = category === 'certified' ? 'Certified' : category === 'research' ? 'Research' : 'Truthful';
+    const enquiryRadio = document.querySelector(`.enquiry-category input[value="${categoryName}"]`);
     if (enquiryRadio) {
       enquiryRadio.checked = true;
+    }
+  }
+
+  // Interactive seed category and variety switcher on each product card
+  document.addEventListener('click', event => {
+    const categoryBtn = event.target.closest('.category-label');
+    if (categoryBtn) {
+      event.preventDefault();
+      const card = categoryBtn.closest('.product-card');
+      if (!card) return;
+      const category = categoryBtn.dataset.seedCategory;
+      const switchButtons = card.querySelectorAll('.category-label');
+
+      switchButtons.forEach(btn => {
+        const isSelected = btn === categoryBtn;
+        btn.setAttribute('aria-pressed', String(isSelected));
+        btn.classList.toggle('is-active', isSelected);
+      });
+
+      card.dataset.activeCategory = category;
+      updateCardDisplay(card);
+      return;
+    }
+
+    const varietyBtn = event.target.closest('.variety-chip');
+    if (varietyBtn) {
+      event.preventDefault();
+      event.stopPropagation();
+      const card = varietyBtn.closest('.product-card');
+      if (!card) return;
+      const variety = varietyBtn.dataset.variety;
+      card.dataset.activeVariety = variety;
+      updateCardDisplay(card);
+
+      const crop = card.dataset.activeCrop;
+      if (cropSelect && crop) {
+        const cropName = crop.charAt(0).toUpperCase() + crop.slice(1);
+        cropSelect.value = cropName;
+        cropSelect.dispatchEvent(new Event('change'));
+        if (varietySelect) {
+          varietySelect.value = varietyBtn.textContent.trim();
+        }
+      }
     }
   });
 

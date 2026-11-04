@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#243e30">
   <meta name="description"
-    content="Explore soybean, rajma and wheat seeds from Merry Osiyan Agrotech, available in truthful and certified categories.">
+    content="Explore soybean, rajma and wheat seeds from Merry Osiyan Agrotech, available in Truthful, Certified and Research categories.">
   <title>Merry Osiyan Agrotech — Great harvests begin here</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/frames_desktop/frame_0001.jpg" as="image" media="(min-width: 769px)"
@@ -15,8 +15,8 @@
     fetchpriority="high">
   <link rel="preload" href="assets/soybean.jpg" as="image">
   <link rel="stylesheet" href="assets/fonts.css">
-  <link rel="stylesheet" href="styles.css?v=4">
-  <script src="script.js?v=4" defer></script>
+  <link rel="stylesheet" href="styles.css?v=6">
+  <script src="script.js?v=6" defer></script>
 </head>
 
 <body>
@@ -53,6 +53,12 @@
       <symbol id="seed-check" viewBox="0 0 24 24">
         <path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6Z" />
         <path d="m8 12 3 3 5-6" />
+      </symbol>
+      <symbol id="seed-research" viewBox="0 0 24 24">
+        <path d="M9 3h6M10 3v6l-5 8.5A2 2 0 0 0 6.7 20.5h10.6a2 2 0 0 0 1.7-3L14 9V3" />
+        <path d="M8.5 15.5h7" />
+        <circle cx="11" cy="13" r="0.8" fill="currentColor" />
+        <circle cx="13.5" cy="14" r="0.8" fill="currentColor" />
       </symbol>
       <symbol id="award" viewBox="0 0 32 32">
         <circle cx="16" cy="12" r="8" />
@@ -250,19 +256,19 @@
       <div class="seed-options" role="group" aria-label="Explore seed crops">
         <a class="seed-option" href="#product-soybean" data-product-link><svg class="crop-icon" aria-hidden="true">
             <use href="#soy" />
-          </svg><span>Soybean<small>Truthful &amp; Certified</small></span><svg class="icon seed-arrow"
+          </svg><span>Soybean<small>Truthful, Certified &amp; Research</small></span><svg class="icon seed-arrow"
             aria-hidden="true">
             <use href="#arrow" />
           </svg></a>
         <a class="seed-option" href="#product-rajma" data-product-link><svg class="crop-icon" aria-hidden="true">
             <use href="#bean" />
-          </svg><span>Rajma<small>Truthful &amp; Certified</small></span><svg class="icon seed-arrow"
+          </svg><span>Rajma<small>Truthful, Certified &amp; Research</small></span><svg class="icon seed-arrow"
             aria-hidden="true">
             <use href="#arrow" />
           </svg></a>
         <a class="seed-option" href="#product-wheat" data-product-link><svg class="crop-icon" aria-hidden="true">
             <use href="#wheat" />
-          </svg><span>Wheat<small>Truthful &amp; Certified</small></span><svg class="icon seed-arrow"
+          </svg><span>Wheat<small>Truthful, Certified &amp; Research</small></span><svg class="icon seed-arrow"
             aria-hidden="true">
             <use href="#arrow" />
           </svg></a>
@@ -281,19 +287,19 @@
         <span><svg class="icon" aria-hidden="true">
             <use href="#sprout" />
           </svg> THE MERRY OSIYAN SEED COLLECTION</span>
-        <span id="collection-count" aria-live="polite" aria-atomic="true">3 crops · Truthful &amp; Certified
+        <span id="collection-count" aria-live="polite" aria-atomic="true">3 crops · Truthful, Certified &amp; Research
           available</span>
       </div>
 
       <div class="product-grid" id="product-grid">
         <article class="product-card" id="product-soybean" aria-labelledby="soybean-title"
-          data-active-category="truthful" tabindex="-1">
+          data-active-crop="soybean" data-active-category="certified" data-active-variety="merry-85" tabindex="-1">
           <div class="product-image-wrap">
-            <img class="product-image soybean-product-image" src="assets/soybean-seeds.jpg"
-              alt="Golden soybean seeds in a ceramic bowl" loading="lazy" decoding="async" width="1200" height="1800">
+            <img class="product-image" src="assets/products/soybean-certified-merry85.jpg"
+              alt="Sagar Moti Merry 85 Certified Soybean seed packet" loading="lazy" decoding="async" width="688" height="1024">
             <span class="flagship-label"><svg aria-hidden="true">
                 <use href="#sprout" />
-              </svg> <span data-flagship="soybean">TRUTHFUL LOT</span></span>
+              </svg> <span data-flagship="soybean">CERTIFIED LOT</span></span>
             <span class="product-index" aria-hidden="true">01 / 03</span>
           </div>
           <div class="product-title-row">
@@ -302,29 +308,33 @@
             </svg>
           </div>
           <ul class="product-varieties" data-variety="soybean" aria-label="Soybean varieties">
-            <li>Merry 85</li>
-            <li>JS 9305</li>
-            <li>JS 335</li>
+            <li><button type="button" class="variety-chip is-active" data-crop="soybean" data-variety="merry-85" aria-pressed="true">Merry 85</button></li>
+            <li><button type="button" class="variety-chip" data-crop="soybean" data-variety="js-9305" aria-pressed="false">JS 9305</button></li>
+            <li><button type="button" class="variety-chip" data-crop="soybean" data-variety="js-335" aria-pressed="false">JS 335</button></li>
           </ul>
           <div class="product-categories" role="group" aria-label="Soybean category switcher">
-            <button type="button" class="category-label truthful is-active" data-seed-category="truthful"
-              aria-pressed="true"><svg aria-hidden="true">
+            <button type="button" class="category-label truthful" data-seed-category="truthful"
+              aria-pressed="false"><svg aria-hidden="true">
                 <use href="#seed-tag" />
               </svg> <span>Truthful seed</span></button>
-            <button type="button" class="category-label certified" data-seed-category="certified"
-              aria-pressed="false"><svg aria-hidden="true">
+            <button type="button" class="category-label certified is-active" data-seed-category="certified"
+              aria-pressed="true"><svg aria-hidden="true">
                 <use href="#seed-check" />
               </svg> <span>Certified seed</span></button>
+            <button type="button" class="category-label research" data-seed-category="research"
+              aria-pressed="false"><svg aria-hidden="true">
+                <use href="#seed-research" />
+              </svg> <span>Research seed</span></button>
           </div>
         </article>
 
-        <article class="product-card" id="product-rajma" aria-labelledby="rajma-title" data-active-category="truthful"
-          tabindex="-1">
+        <article class="product-card" id="product-rajma" aria-labelledby="rajma-title"
+          data-active-crop="rajma" data-active-category="truthful" data-active-variety="lal" tabindex="-1">
           <div class="product-image-wrap">
-            <img class="product-image" src="assets/rajma.jpg" alt="Close-up of red rajma seeds" loading="lazy"
-              decoding="async" width="1920" height="1280">
+            <img class="product-image" src="assets/products/rajma-truthful-lal.jpg"
+              alt="Sagar Moti Lal Truthful Rajma seed packet" loading="lazy" decoding="async" width="760" height="1024">
             <span class="flagship-label"><svg aria-hidden="true">
-                <use href="#sprout" />
+                 <use href="#sprout" />
               </svg> <span data-flagship="rajma">TRUTHFUL LOT</span></span>
             <span class="product-index" aria-hidden="true">02 / 03</span>
           </div>
@@ -334,8 +344,8 @@
             </svg>
           </div>
           <ul class="product-varieties" data-variety="rajma" aria-label="Rajma varieties">
-            <li>Lal</li>
-            <li>Chitra</li>
+            <li><button type="button" class="variety-chip is-active" data-crop="rajma" data-variety="lal" aria-pressed="true">Lal</button></li>
+            <li><button type="button" class="variety-chip" data-crop="rajma" data-variety="chitra" aria-pressed="false">Chitra</button></li>
           </ul>
           <div class="product-categories" role="group" aria-label="Rajma category switcher">
             <button type="button" class="category-label truthful is-active" data-seed-category="truthful"
@@ -346,14 +356,18 @@
               aria-pressed="false"><svg aria-hidden="true">
                 <use href="#seed-check" />
               </svg> <span>Certified seed</span></button>
+            <button type="button" class="category-label research" data-seed-category="research"
+              aria-pressed="false"><svg aria-hidden="true">
+                <use href="#seed-research" />
+              </svg> <span>Research seed</span></button>
           </div>
         </article>
 
-        <article class="product-card" id="product-wheat" aria-labelledby="wheat-title" data-active-category="truthful"
-          tabindex="-1">
+        <article class="product-card" id="product-wheat" aria-labelledby="wheat-title"
+          data-active-crop="wheat" data-active-category="truthful" data-active-variety="sharbati" tabindex="-1">
           <div class="product-image-wrap">
-            <img class="product-image wheat-product-image" src="assets/wheat.jpg"
-              alt="Golden ears of wheat in warm sunlight" loading="lazy" decoding="async" width="1920" height="2880">
+            <img class="product-image" src="assets/products/wheat-truthful-sharbati.jpg"
+              alt="Sagar Moti Sharbati Truthful Wheat seed packet" loading="lazy" decoding="async" width="763" height="1024">
             <span class="flagship-label"><svg aria-hidden="true">
                 <use href="#sprout" />
               </svg> <span data-flagship="wheat">TRUTHFUL LOT</span></span>
@@ -365,8 +379,8 @@
             </svg>
           </div>
           <ul class="product-varieties" data-variety="wheat" aria-label="Wheat varieties">
-            <li>Sharbati</li>
-            <li>Lokwan</li>
+            <li><button type="button" class="variety-chip is-active" data-crop="wheat" data-variety="sharbati" aria-pressed="true">Sharbati</button></li>
+            <li><button type="button" class="variety-chip" data-crop="wheat" data-variety="lokwan" aria-pressed="false">Lokwan</button></li>
           </ul>
           <div class="product-categories" role="group" aria-label="Wheat category switcher">
             <button type="button" class="category-label truthful is-active" data-seed-category="truthful"
@@ -377,6 +391,10 @@
               aria-pressed="false"><svg aria-hidden="true">
                 <use href="#seed-check" />
               </svg> <span>Certified seed</span></button>
+            <button type="button" class="category-label research" data-seed-category="research"
+              aria-pressed="false"><svg aria-hidden="true">
+                <use href="#seed-research" />
+              </svg> <span>Research seed</span></button>
           </div>
         </article>
       </div>
@@ -437,6 +455,7 @@
           <div class="enquiry-category-options">
             <label><input type="radio" name="category" value="Truthful"><span>Truthful</span></label>
             <label><input type="radio" name="category" value="Certified"><span>Certified</span></label>
+            <label><input type="radio" name="category" value="Research"><span>Research</span></label>
             <label><input type="radio" name="category" value="Not sure yet" checked><span>Not sure yet</span></label>
           </div>
         </fieldset>
