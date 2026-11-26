@@ -9,14 +9,13 @@
     content="Explore soybean, rajma and wheat seeds from Merry Osiyan Agrotech, available in Truthful, Certified and Research categories.">
   <title>Merry Osiyan Agrotech — Great harvests begin here</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/frames_desktop/frame_0001.jpg" as="image" media="(min-width: 769px)"
+  <link rel="preload" href="assets/frames_desktop/frame_0001.jpg?v=2" as="image" media="(min-width: 769px)"
     fetchpriority="high">
-  <link rel="preload" href="assets/frames_mobile/frame_0001.jpg" as="image" media="(max-width: 768px)"
+  <link rel="preload" href="assets/frames_mobile/frame_0001.jpg?v=2" as="image" media="(max-width: 768px)"
     fetchpriority="high">
-  <link rel="preload" href="assets/soybean.jpg" as="image">
   <link rel="stylesheet" href="assets/fonts.css">
-  <link rel="stylesheet" href="styles.css?v=6">
-  <script src="script.js?v=6" defer></script>
+  <link rel="stylesheet" href="styles.css?v=8">
+  <script src="script.js?v=8" defer></script>
 </head>
 
 <body>
@@ -136,8 +135,7 @@
       <!-- Full-Screen Video & Canvas Display -->
       <div class="hero-media-wrapper">
         <canvas id="hero-canvas" class="hero-media-canvas"></canvas>
-        <video id="hero-video" class="hero-media-video" playsinline muted preload="auto"
-          src="assets/hero-desktop-scrub.mp4"></video>
+        <video id="hero-video" class="hero-media-video" playsinline muted preload="auto"></video>
       </div>
 
       <!-- Story Narrative Overlay -->
@@ -293,13 +291,13 @@
 
       <div class="product-grid" id="product-grid">
         <article class="product-card" id="product-soybean" aria-labelledby="soybean-title"
-          data-active-crop="soybean" data-active-category="certified" data-active-variety="merry-85" tabindex="-1">
+          data-active-crop="soybean" data-active-category="truthful" data-active-variety="merry-85" tabindex="-1">
           <div class="product-image-wrap">
-            <img class="product-image" src="assets/products/soybean-certified-merry85.jpg"
-              alt="Sagar Moti Merry 85 Certified Soybean seed packet" loading="lazy" decoding="async" width="688" height="1024">
+            <img class="product-image" src="assets/products/soybean-truthful-merry85.jpg"
+              alt="Sagar Moti Merry 85 Truthful Soybean seed packet" loading="lazy" decoding="async" width="688" height="1024">
             <span class="flagship-label"><svg aria-hidden="true">
                 <use href="#sprout" />
-              </svg> <span data-flagship="soybean">CERTIFIED LOT</span></span>
+              </svg> <span data-flagship="soybean">TRUTHFUL LOT</span></span>
             <span class="product-index" aria-hidden="true">01 / 03</span>
           </div>
           <div class="product-title-row">
@@ -313,12 +311,12 @@
             <li><button type="button" class="variety-chip" data-crop="soybean" data-variety="js-335" aria-pressed="false">JS 335</button></li>
           </ul>
           <div class="product-categories" role="group" aria-label="Soybean category switcher">
-            <button type="button" class="category-label truthful" data-seed-category="truthful"
-              aria-pressed="false"><svg aria-hidden="true">
+            <button type="button" class="category-label truthful is-active" data-seed-category="truthful"
+              aria-pressed="true"><svg aria-hidden="true">
                 <use href="#seed-tag" />
               </svg> <span>Truthful seed</span></button>
-            <button type="button" class="category-label certified is-active" data-seed-category="certified"
-              aria-pressed="true"><svg aria-hidden="true">
+            <button type="button" class="category-label certified" data-seed-category="certified"
+              aria-pressed="false"><svg aria-hidden="true">
                 <use href="#seed-check" />
               </svg> <span>Certified seed</span></button>
             <button type="button" class="category-label research" data-seed-category="research"

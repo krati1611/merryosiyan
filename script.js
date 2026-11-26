@@ -35,8 +35,8 @@
   const menuButton = document.querySelector('.menu-toggle');
   const mobileNav = document.querySelector('#mobile-nav');
 
-  const TOTAL_FRAMES = 239;
-  const VIDEO_DURATION = 9.963;
+  const TOTAL_FRAMES = 240;
+  const VIDEO_DURATION = 10.0;
   const frameImages = new Map();
   let targetProgress = 0;
   let currentProgress = 0;
@@ -61,12 +61,12 @@
   }
 
   function getActiveVideoSrc() {
-    return isMobile ? 'assets/hero-mobile-scrub.mp4' : 'assets/hero-desktop-scrub.mp4';
+    return isMobile ? 'assets/hero-mobile-scrub.mp4?v=2' : 'assets/hero-desktop-scrub.mp4?v=2';
   }
 
   function getFrameUrl(index) {
     const num = String(Math.max(1, Math.min(TOTAL_FRAMES, index))).padStart(4, '0');
-    return `assets/${getActiveFolder()}/frame_${num}.jpg`;
+    return `assets/${getActiveFolder()}/frame_${num}.jpg?v=2`;
   }
 
   // Preload frames progressively with session guard
@@ -83,7 +83,7 @@
     };
 
     // 2. Second priority: Milestone anchor frames
-    [60, 120, 180, 239].forEach(idx => {
+    [60, 120, 180, 240].forEach(idx => {
       const img = new Image();
       img.src = getFrameUrl(idx);
       img.onload = () => {
@@ -298,42 +298,42 @@
   const productCatalogImages = {
     soybean: {
       'merry-85': {
+        truthful: 'assets/products/soybean-truthful-merry85.jpg',
         certified: 'assets/products/soybean-certified-merry85.jpg',
-        truthful: 'assets/products/soybean-certified-merry85.jpg',
         research: 'assets/products/soybean-research-merry85.jpg'
       },
       'js-9305': {
+        truthful: 'assets/products/soybean-truthful-js9305.jpg',
         certified: 'assets/products/soybean-certified-js9305.jpg',
-        truthful: 'assets/products/soybean-certified-js9305.jpg',
         research: 'assets/products/soybean-research-js9305.jpg'
       },
       'js-335': {
+        truthful: 'assets/products/soybean-truthful-js335.jpg',
         certified: 'assets/products/soybean-certified-js335.jpg',
-        truthful: 'assets/products/soybean-certified-js335.jpg',
-        research: 'assets/products/soybean-research-merry85.jpg'
+        research: 'assets/products/soybean-research-js335.jpg'
       }
     },
     rajma: {
       'lal': {
         truthful: 'assets/products/rajma-truthful-lal.jpg',
         certified: 'assets/products/rajma-certified-lal.jpg',
-        research: 'assets/products/rajma-certified-lal.jpg'
+        research: 'assets/products/rajma-research-lal.jpg'
       },
       'chitra': {
         truthful: 'assets/products/rajma-truthful-chitra.jpg',
         certified: 'assets/products/rajma-certified-chitra.jpg',
-        research: 'assets/products/rajma-certified-chitra.jpg'
+        research: 'assets/products/rajma-research-chitra.jpg'
       }
     },
     wheat: {
       'sharbati': {
         truthful: 'assets/products/wheat-truthful-sharbati.jpg',
-        certified: 'assets/products/wheat-truthful-sharbati.jpg',
-        research: 'assets/products/wheat-research-lokwan.jpg'
+        certified: 'assets/products/wheat-certified-sharbati.jpg',
+        research: 'assets/products/wheat-research-sharbati.jpg'
       },
       'lokwan': {
         truthful: 'assets/products/wheat-truthful-lokwan.jpg',
-        certified: 'assets/products/wheat-truthful-lokwan.jpg',
+        certified: 'assets/products/wheat-certified-lokwan.jpg',
         research: 'assets/products/wheat-research-lokwan.jpg'
       }
     }
@@ -342,16 +342,7 @@
   function updateCardDisplay(card) {
     const crop = card.dataset.activeCrop;
     const category = card.dataset.activeCategory || 'truthful';
-    let variety = card.dataset.activeVariety;
-
-    // Auto-adjust variety if selected category has dedicated research packs
-    if (crop === 'wheat' && category === 'research' && variety === 'sharbati') {
-      variety = 'lokwan';
-      card.dataset.activeVariety = 'lokwan';
-    } else if (crop === 'soybean' && category === 'research' && variety === 'js-335') {
-      variety = 'merry-85';
-      card.dataset.activeVariety = 'merry-85';
-    }
+    const variety = card.dataset.activeVariety;
 
     // Sync variety chips active state
     const chips = card.querySelectorAll('.variety-chip');

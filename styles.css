@@ -360,7 +360,7 @@ main { max-width: 1600px; margin: 0 auto; padding: 0 24px; }
 .product-card:focus { outline: 2px solid #a88340; outline-offset: 8px; }
 .product-image-wrap {
   position: relative;
-  aspect-ratio: 0.76;
+  aspect-ratio: 0.88;
   overflow: hidden;
   border-radius: 6px;
   background: radial-gradient(circle at 50% 32%, #f8f6f0 0%, #ebe4d5 100%);
@@ -586,7 +586,7 @@ main { max-width: 1600px; margin: 0 auto; padding: 0 24px; }
   .products-header { gap: 24px; margin-bottom: 32px; }
   .products h2 { font-size: 43px; }
   .product-grid { gap: 18px; }
-  .product-image-wrap { aspect-ratio: .76; }
+  .product-image-wrap { aspect-ratio: .88; }
   .flagship-label { left: 10px; top: 10px; gap: 5px; padding: 6px 10px; font-size: 8.5px; }
   .flagship-label > svg { width: 12px; height: 12px; }
   .product-title-row h3 { font-size: 30px; }
@@ -603,7 +603,7 @@ main { max-width: 1600px; margin: 0 auto; padding: 0 24px; }
   .collection-caption > span:first-child { font-size: 8px; letter-spacing: .08em; }
   #collection-count { font-size: 10px; }
   .product-grid { grid-template-columns: minmax(0,1fr); gap: 37px; }
-  .product-image-wrap { aspect-ratio: .78; max-width: 420px; width: 100%; margin: 0 auto; }
+  .product-image-wrap { aspect-ratio: .88; max-width: 380px; width: 100%; margin: 0 auto; }
   .flagship-label { top: 14px; left: 14px; padding: 8px 11px; font-size: 8.5px; }
   .flagship-label > svg { width: 14px; height: 14px; }
   .product-title-row { margin-top: 18px; }
